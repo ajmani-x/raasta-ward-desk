@@ -9,14 +9,14 @@ For speech in a browser with Web Speech recognition, select **Resident line → 
 
 **Local CPU transcription:** run `docker compose --profile speech up --build`. The optional worker downloads a pinned multilingual faster-whisper small model on first start (about 0.5 GB) and caches it in a named volume. Check `curl http://localhost:8765/api/speech/status` for `available: true`, then reload the page. Tap **Speak**, then **Stop recording** after each turn. Clips are capped at 25 seconds in the UI and decoded in memory by the worker. No speech API key is needed. For an air-gapped drill, prepopulate the model cache first. If a download or recognition fails, the standard app still starts. The text input accepts device dictation or typed replies; the two bundled samples play real audio and use **known example transcripts**.
 
-## Two-minute demo
+## Using Raasta
 1. Open **Resident line**. Say “Two bikes crossed by the milk booth. A van turned back.” Answer “School Bridge”, then “ten minutes ago”. During read-back say “Actually, the market one”. Confirm. The ledger contains one report with the original observations.
 2. In **Ward desk**, ask “What if Market Bridge closes?” Bazaar Lane retains access via Station Road. Ask the same about **School Bridge**. Lotus Lane and Tank Street lose access to both clinics. Restore the baseline at any time.
 3. Say “Assign School Bridge for inspection”. Open **Field checks**, dictate “I saw a van cross at eleven”, hear the read-back, then confirm. Refresh. The report and dated field finding remain separate.
 4. For Hindi, select **हिन्दी / Hinglish** and say “दूध के बूथ के पास एक वैन वापस मुड़ गई।” Reply “स्कूल के पास”, “दस मिनट पहले”, then “हाँ”. For an unknown location, say “पता नहीं”. Transcription quality varies with device, noise, model and accent. A mixed utterance is kept as heard; critical slots are read back.
 
 ### Share a drill
-The gear menu copies a unique room link and controls spoken replies and reset. Open that same link on another device connected to the same server. Replace localhost with the host's reachable name when sharing across devices; use **HTTPS** for remote microphone access. Each browser otherwise receives a separate fictional drill room. Reset affects only the selected room. Roles are deliberately switchable for evaluation. Anyone with the room URL can read and edit that room. Use fictional observations only.
+The gear menu copies a unique room link and controls spoken replies and reset. Open that same link on another device connected to the same server. Replace localhost with the host's reachable name when sharing across devices; use **HTTPS** for remote microphone access. Each browser otherwise receives a separate fictional drill room. Reset affects only the selected room. Switch between resident, officer, and field worker in the same room. Anyone with the room URL can read and edit that room. Use fictional observations only.
 
 ## Architecture
 - Python standard library HTTP service, parameterised SQLite transactions and WAL storage. Report IDs make confirm retries idempotent. A unique index prevents duplicate active assignments at a crossing. A second worker cannot overwrite a closed finding.
@@ -37,11 +37,5 @@ The gear menu copies a unique room link and controls spoken replies and reset. O
 | BASE_URL | http://127.0.0.1:8765 | Smoke test target |
 No required secrets. For the optional worker, override worker-specific variables under its Compose environment if needed.
 
-## Software factory and verification
-Run `make test` with Python 3.10+ and Node 22+. Run `make up` then `make smoke` to test the exposed service. GitHub Actions repeats these gates on clean checkouts. The native equivalent is `python3 server.py`. See [plan.md](plan.md) for acceptance evidence. Each fresh evaluation room starts empty.
-
-## Project media
-- [Pitch deck PDF](submission/Raasta-pitch.pdf) · [editable slides](submission/Raasta-pitch.pptx)
-- [Recorded walkthrough MP4](submission/Raasta-walkthrough.mp4) · [English captions](submission/Raasta-walkthrough.en.srt)
-
-The film routes prerecorded spoken turns through Chrome's microphone and the local recognizer, then records the running app. No accuracy, adoption or field impact statistics are claimed. The pitch's expansion and drill targets are proposals.
+## Development and testing
+Run `make test` with Python 3.10+ and Node 22+. Run `make up` and then `make smoke` to test the running service. GitHub Actions runs these checks on pushes and pull requests. To run the app directly without Docker, use `python3 server.py`.
