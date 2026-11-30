@@ -1,15 +1,15 @@
 # Raasta · Ward flood inspection desk
 
-A voice-first civic services prototype for India. A resident describes a crossing, an officer simulates its loss, and a field worker confirms what they saw. One shared SQLite ledger keeps timestamps and findings for the next shift. Team **MergeConflict**, Scaler × Wispr Flow Round 2.
+A voice-first civic services prototype for India. A resident describes a crossing, an officer simulates its loss, and a field worker confirms what they saw. One shared SQLite ledger keeps timestamps and findings for the next shift.
 
 ## Run it
 From the directory containing this README, run **`docker compose up --build`**. Open **http://localhost:8765**. Subsequent starts use `docker compose up`. No account, API keys, .env file, map tile service, or npm installation is required. The first Docker build needs internet for the base image. Stop with `docker compose down`; the named volume retains records.
 
 For speech in a browser with Web Speech recognition, select **Resident line → Speak a reply**, grant microphone permission, then speak. Browser dictation may use the browser vendor's network service. The web app uses device speech synthesis for read-back. Desktop Chrome with an installed English or Hindi voice is a good starting point.
 
-**Local CPU transcription:** run `docker compose --profile speech up --build`. The optional worker downloads a pinned multilingual faster-whisper small model on first start (about 0.5 GB) and caches it in a named volume. Check `curl http://localhost:8765/api/speech/status` for `available: true`, then reload the page. Tap **Speak**, then **Stop recording** after each turn. Clips are capped at 25 seconds in the UI and decoded in memory by the worker. No speech API key is needed. For an air-gapped drill, prepopulate the model cache first. If a download or recognition fails, the standard app still starts. The text input accepts device dictation, Wispr Flow output, or typed replies; the two bundled samples play real audio and use **known example transcripts**.
+**Local CPU transcription:** run `docker compose --profile speech up --build`. The optional worker downloads a pinned multilingual faster-whisper small model on first start (about 0.5 GB) and caches it in a named volume. Check `curl http://localhost:8765/api/speech/status` for `available: true`, then reload the page. Tap **Speak**, then **Stop recording** after each turn. Clips are capped at 25 seconds in the UI and decoded in memory by the worker. No speech API key is needed. For an air-gapped drill, prepopulate the model cache first. If a download or recognition fails, the standard app still starts. The text input accepts device dictation or typed replies; the two bundled samples play real audio and use **known example transcripts**.
 
-## Two-minute judge journey
+## Two-minute demo
 1. Open **Resident line**. Say “Two bikes crossed by the milk booth. A van turned back.” Answer “School Bridge”, then “ten minutes ago”. During read-back say “Actually, the market one”. Confirm. The ledger contains one report with the original observations.
 2. In **Ward desk**, ask “What if Market Bridge closes?” Bazaar Lane retains access via Station Road. Ask the same about **School Bridge**. Lotus Lane and Tank Street lose access to both clinics. Restore the baseline at any time.
 3. Say “Assign School Bridge for inspection”. Open **Field checks**, dictate “I saw a van cross at eleven”, hear the read-back, then confirm. Refresh. The report and dated field finding remain separate.
@@ -40,7 +40,7 @@ No required secrets. For the optional worker, override worker-specific variables
 ## Software factory and verification
 Run `make test` with Python 3.10+ and Node 22+. Run `make up` then `make smoke` to test the exposed service. GitHub Actions repeats these gates on clean checkouts. The native equivalent is `python3 server.py`. See [plan.md](plan.md) for acceptance evidence. Each fresh evaluation room starts empty.
 
-## Submission media
+## Project media
 - [Pitch deck PDF](submission/Raasta-pitch.pdf) · [editable slides](submission/Raasta-pitch.pptx)
 - [Recorded walkthrough MP4](submission/Raasta-walkthrough.mp4) · [English captions](submission/Raasta-walkthrough.en.srt)
 
