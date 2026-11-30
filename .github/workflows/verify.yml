@@ -1,0 +1,15 @@
+name: Verify Raasta
+on: [push, pull_request]
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: make test
+      - run: docker compose up --build -d --wait
+      - run: make smoke
+      - if: always()
+        run: docker compose down -v

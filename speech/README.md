@@ -1,0 +1,8 @@
+# Optional local speech worker
+Run `docker compose --profile speech up --build` in the project root. The pinned multilingual [faster-whisper small](https://huggingface.co/Systran/faster-whisper-small) weights (MIT) download on first startup. Once the worker is ready, /health returns 200 and the web proxy advertises availability. First-run availability depends on network access to the Hugging Face model host. A preloaded local directory can be supplied using WHISPER_MODEL. Disk and CPU capacity are required in addition to the web app.
+
+The service accepts one bounded recording at a time. The app proxies audio for transcription; it does not save recordings. Speech is fallible, particularly around landmarks and code-switching. Confirm the transcript. The Hindi audio test on the development host recognised the basic observation but misspelled several words, including booth and bridge. The English spoken correction and confirmation were exercised in the recorded walkthrough.
+
+The two example WAV files use original fictional sentences synthesised with Kokoro-82M: af_heart (English) and hf_alpha (Hindi). Kokoro weights are Apache-2.0. The assets are pre-rendered and require no TTS model at runtime. The generation helper expects the quantized ONNX model, tokenizer and voice style files for Kokoro v1.0; it uses espeak-ng phonemes and ONNX Runtime. Source: https://huggingface.co/hexgrad/Kokoro-82M and https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX.
+
+POST /transcribe?lang=auto|en|hi accepts raw WAV, WebM, Ogg or MP4; maximum 6 MiB and 30 seconds. Successful JSON contains text, language and engine. A 422 response asks the caller to retry. A 429 response indicates the worker is busy.

@@ -1,0 +1,116 @@
+1
+00:00:00,155 --> 00:00:02,835
+Ten callers report water at the market.
+
+2
+00:00:02,835 --> 00:00:05,515
+One resident calls about School Bridge.
+
+3
+00:00:05,515 --> 00:00:09,294
+Which crossing could cut two streets off from a clinic?
+
+4
+00:00:09,294 --> 00:00:10,325
+This is Raasta.
+
+5
+00:00:10,736 --> 00:00:16,156
+This is a real browser session with a recorded voice routed through its microphone.
+
+6
+00:00:16,156 --> 00:00:19,095
+The local speech model transcribes each turn.
+
+7
+00:00:20,117 --> 00:00:23,564
+At the bridge behind the milk booth, two bikes crossed.
+
+8
+00:00:23,564 --> 00:00:24,692
+A van turned back.
+
+9
+00:00:30,909 --> 00:00:32,116
+The market bridge.
+
+10
+00:00:37,690 --> 00:00:38,920
+Ten minutes ago.
+
+11
+00:00:45,322 --> 00:00:47,389
+Actually, the school bridge.
+
+12
+00:00:52,971 --> 00:00:54,736
+Yes, confirm.
+
+13
+00:00:59,856 --> 00:01:02,750
+The officer sees one confirmed observation.
+
+14
+00:01:02,750 --> 00:01:06,117
+A van turned back, but the caller did not say why.
+
+15
+00:01:06,117 --> 00:01:10,560
+The next question is what the ward could lose if this road closed.
+
+16
+00:01:11,553 --> 00:01:13,527
+What if School Bridge closes?
+
+17
+00:01:18,312 --> 00:01:22,985
+The simulation removes that crossing and checks routes to both clinics.
+
+18
+00:01:22,985 --> 00:01:27,066
+Lotus Lane and Tank Street lose their only vehicle connection.
+
+19
+00:01:28,075 --> 00:01:30,118
+What if Market Bridge closes?
+
+20
+00:01:35,195 --> 00:01:37,577
+At Market Bridge the result changes.
+
+21
+00:01:37,577 --> 00:01:41,481
+Bazaar Lane still reaches the clinics through Station Road.
+
+22
+00:01:41,481 --> 00:01:44,855
+These scenarios leave the baseline road map intact.
+
+23
+00:01:45,852 --> 00:01:48,244
+Assign School Bridge for inspection.
+
+24
+00:01:53,205 --> 00:01:55,849
+The field team receives the assignment.
+
+25
+00:01:55,849 --> 00:02:00,729
+A worker records a finding and confirms it before the inspection closes.
+
+26
+00:02:01,736 --> 00:02:04,987
+I saw a van cross School Bridge at eleven this morning.
+
+27
+00:02:10,367 --> 00:02:12,132
+Yes, confirm.
+
+28
+00:02:19,482 --> 00:02:26,654
+After a refresh, the original observation and the completed inspection are still here for the next shift.
+
+29
+00:02:26,654 --> 00:02:30,001
+Raasta helps a quieter street get a fair hearing.
+
