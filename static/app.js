@@ -49,10 +49,21 @@ function timeline(){
 }
 function desk(){
  const open=records.inspections.filter(x=>!x.closed);
- return intro('Ward 07 · Indian municipal drill','Ward overview','See which crossings keep neighbourhoods connected to their clinics.',btn('resident','Report a crossing','plus','btn primary'))+stats()+
- '<div class="workspace"><section class="panel"><div class="maphead">'+panelTitle('Vehicle access','Crossing map')+'<span class="status '+(sim?'warn':'')+'">'+(sim?'Simulation':'Baseline')+'</span></div><div class="mapbox">'+wardMap(ward,sim)+'</div><div class="legend"><span><b class="key"></b>Public clinic</span><span><b class="key cross"></b>Crossing</span><span><b class="key road"></b>Vehicle route</span></div><div class="sims"><b>Simulate a closure</b><div class="row">'+['school','market'].map(b=>btn('sim:'+b,label(b),'route','chip '+(sim?.bridge===b?'current':''))).join('')+(sim?btn('baseline','Restore baseline','','chip'):'')+'</div>'+(sim?'<p class="impact"><b>Possible impact</b> · '+e(simText())+'</p>':'')+'</div></section>'+
- '<div class="stack"><section class="panel pad dark"><div class="panel-title">'+panelTitle('Report a crossing','Resident line')+icon('mic')+'</div>'+wave+'<p>Describe the crossing in English, Hindi or Hinglish. Use a landmark you know.</p>'+btn('resident','Open resident line','mic','btn lime')+'</section>'+'<section class="panel pad voice-console"><div class="panel-title">'+panelTitle('Voice commands','Ask the ward desk')+'</div><div class="controls">'+mic('Speak a command')+'</div>'+textInput('Ask about a bridge or assign a field check…')+msg()+(deskMessage?'<p class="impact">'+e(deskMessage)+'</p>':'')+'</section>'+'<section class="panel pad"><div class="panel-title">'+panelTitle('Inspection desk','Crew queue')+'<span class="status">'+open.length+' open</span></div>'+(open.length?open.map(j=>'<div class="aside-detail"><b>'+e(label(j.bridge))+'</b><small>Awaiting field check</small></div>').join(''):'<p class="note">Select a crossing to review its closure impact and assign the field crew.</p>')+(sim?btn('assign:'+sim.bridge,'Assign '+label(sim.bridge),'flag','btn full'):btn('field','View field checks','clipboard','btn full'))+'</section></div></div>'+
-timeline();
+ const inspection=sim&&open.find(job=>job.bridge===sim.bridge);
+ const simulation=sim?'<div class="assessment" aria-live="polite"><div class="assessment-copy"><span class="micro">Possible impact · '+e(label(sim.bridge))+'</span><p class="impact">'+e(simText())+'</p></div>'+
+ (inspection?btn('field','View assigned check','clipboard','btn'):btn('assign:'+sim.bridge,'Assign '+label(sim.bridge),'flag','btn primary'))+'</div>':'';
+ const crossings=['school','market'].map(bridge=>btn('sim:'+bridge,label(bridge),'route','chip '+(sim?.bridge===bridge?'current':''))).join('');
+ const map='<section class="panel"><div class="maphead">'+panelTitle('Vehicle access','Crossing map')+'<span class="status '+(sim?'warn':'')+'">'+(sim?'Simulation':'Baseline')+'</span></div>'+
+ '<div class="sims"><b>Simulate a closure</b><div class="row">'+crossings+(sim?btn('baseline','Restore baseline','','chip'):'')+'</div>'+simulation+'</div>'+
+ '<div class="mapbox">'+wardMap(ward,sim)+'</div><div class="legend"><span><b class="key"></b>Public clinic</span><span><b class="key road"></b>Vehicle route</span>'+(sim?'<span><b class="key cross"></b>Simulated closure</span>':'')+(sim?.bridge==='market'?'<span><b class="key detour"></b>Clinic detour</span>':'')+'</div></section>';
+ const commands='<section class="panel pad voice-console"><div class="panel-title"><div><h2>Ask the ward desk</h2></div>'+icon('mic')+'</div><p class="note">“Which streets lose clinic access if School Bridge closes?”</p>'+
+ '<div class="controls">'+mic('Speak a command')+'</div>'+textInput('Ask about a bridge or assign a check…')+msg()+
+ (deskMessage&&(!sim||deskMessage!==label(sim.bridge)+': '+simText())?'<p class="impact">'+e(deskMessage)+'</p>':'')+'</section>';
+ const queue='<section class="panel pad"><div class="panel-title"><h2>Crew queue</h2><span class="status">'+open.length+' open</span></div>'+
+ (open.length?open.map(job=>'<div class="aside-detail"><b>'+e(label(job.bridge))+'</b><small>Awaiting field check</small></div>').join(''):'<p class="note">Assigned crossings will appear here.</p>')+
+ btn('field','View field checks','clipboard','btn full')+'</section>';
+ return intro('Ward 07 · Monsoon drill','Ward overview','Check which roads keep neighbourhoods connected to their clinics.',btn('resident','Report a crossing','mic','btn primary'))+
+ stats()+'<div class="workspace">'+map+'<div class="stack">'+commands+queue+'</div></div>'+timeline();
 }
 function simText(){if(!sim)return '';return sim.affected.length?sim.affected.join(' and ')+' would lose their vehicle route to both clinics.':'No residential street loses clinic access. Bazaar Lane retains its route via Station Road.';}
 function tips(){
@@ -63,17 +74,17 @@ function tips(){
 }
 function resident(){
  const ended=call.stage==='saved';
- return intro('Community / Resident line','Report a crossing','Tell the ward desk what you saw, where it happened and when.',langSelect())+
+ return intro('Ward 07 · Resident line','Report a crossing','Tell the ward desk what you saw, where it happened and when.',langSelect())+
  '<div class="forms"><section class="panel call"><div class="callhero"><div><span class="micro">Ward 07 · Resident line</span><h2>Voice report</h2></div>'+wave+'</div><div class="chat" role="log" aria-label="Conversation">'+call.lines.map(l=>'<div class="message '+(l.who==='You'?'user':'')+'"><small>'+e(l.who)+'</small>'+e(l.text)+'</div>').join('')+'</div>'+
  (ended?'<div class="actions">'+btn('desk','View ward desk','map','btn primary')+btn('newcall','New report','plus')+'</div>':'<div class="controls">'+mic('Speak a reply')+btn('repeat','Hear prompt','sound','btn sm')+'</div>'+textInput(observationHint())+'<div class="options">'+tips().map(([value,title])=>btn('reply:'+value,title,'','chip')).join('')+'</div>')+msg()+'</section>'+
- '<aside class="stack"><section class="panel pad"><div class="panel-title">'+panelTitle('Current report','Read-back details')+'</div>'+[['Crossing',call.bridge?label(call.bridge):call.unplaced?'Location unresolved':'Waiting for landmark'],['Observation time',call.observed||'Waiting for time'],['Status',ended?'Confirmed':call.stage==='confirm'?'Awaiting confirmation':'Draft']].map(([a,b])=>'<div class="aside-detail"><small>'+a+'</small><b>'+e(b)+'</b></div>').join('')+'</section><section class="panel pad"><h3>Try a sample call</h3><p class="note">Play a recorded example and continue with its supplied transcript.</p>'+btn('sample','Use '+(lang==='hi'?'Hindi':'English')+' sample','play','btn sm')+'</section></aside></div>';
+ '<aside class="stack"><section class="panel pad"><div class="panel-title">'+'<h2>Read-back details</h2>'+'</div>'+[['Crossing',call.bridge?label(call.bridge):call.unplaced?'Location unresolved':'Waiting for landmark'],['Observation time',call.observed||'Waiting for time'],['Status',ended?'Confirmed':call.stage==='confirm'?'Awaiting confirmation':'Draft']].map(([a,b])=>'<div class="aside-detail"><small>'+a+'</small><b>'+e(b)+'</b></div>').join('')+'</section><section class="panel pad"><h3>Try a sample call</h3><p class="note">Play a recorded example and continue with its supplied transcript.</p>'+btn('sample','Use '+(lang==='hi'?'Hindi':'English')+' sample','play','btn sm')+'</section></aside></div>';
 }
 function langSelect(){return '<label class="row"><span class="hint">Voice language</span><select id="language" aria-label="Voice language"><option value="en">English / Hinglish</option><option value="hi" '+(lang==='hi'?'selected':'')+'>हिन्दी / Hinglish</option></select></label>'}
 function field(){
  const open=records.inspections.filter(j=>!j.closed),closed=records.inspections.filter(j=>j.closed);
  const job=open.find(j=>j.id===focusJob)||open[0];
  if(job)focusJob=job.id;
- return intro('Operations / Field team','Field checks','Record what the crew saw at the crossing. Confirm the finding before closing the inspection.',langSelect())+
+ return intro('Ward 07 · Field team','Field checks','Record what the crew saw at the crossing. Confirm the finding before closing the inspection.',langSelect())+
  '<div class="forms"><section class="panel pad"><div class="panel-title">'+panelTitle('Field crew','Current assignment')+'</div>'+(job?
  '<div class="field-item active"><span class="status">Assigned</span><h2 class="gap">'+e(label(job.bridge))+'</h2><p>Assigned '+time(job.created)+' IST</p></div>'+
  (fieldDraft?'<p class="impact"><b>Confirm field finding</b><br>'+e(fieldDraft.finding)+'<br>Seen: '+e(fieldDraft.observed)+'</p>':'<p class="note">Say what you observed and when. For example, “I saw a van cross at eleven.”</p>')+

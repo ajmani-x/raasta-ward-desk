@@ -8,8 +8,8 @@ Team MergeConflict. Submission deadline from dashboard: 30 Nov 2026, 23:59 IST.
 | Desk and field crew | Complete | Two closure simulations, alternate route, independent baseline, assignment, confirmation, persistent shift ledger. |
 | Software factory | Complete | Makefile, CI, Python live HTTP/database regression tests, Node dialogue tests, Docker Compose, disposable-room smoke test. |
 | Speech verification | Complete locally | English microphone audio processed by the CPU worker through Chrome. Hindi WAV also processed; spelling errors observed, hence read-back. Optional worker image built. Browser vendor ASR depends on device/network. |
-| Pitch | Complete | Searchable 8-page PDF, 452,798 bytes; editable PPTX included. Pilot numbers explicitly labelled. |
-| Film | Complete locally | 146.17 seconds, 1440×810, H.264 / AAC with embedded English captions. Real running browser and recognizer. |
+| Pitch | Complete | Searchable 8-page PDF, 520,589 bytes; editable PPTX included. Pilot numbers explicitly labelled. |
+| Film | Complete locally | 146.71 seconds, 1440×810, H.264 / AAC with embedded English captions. Real running browser and recognizer. |
 | External submission | In progress | Public GitHub repository verified. YouTube upload and final entry are pending. |
 
 ## Release gate
@@ -22,3 +22,9 @@ Team MergeConflict. Submission deadline from dashboard: 30 Nov 2026, 23:59 IST.
 - [x] Refresh desktop and mobile layouts across all three roles. Checked all views at 390 px in Chromium.
 - [x] Rebuild the editable pitch and PDF with current product screenshots. Visually reviewed both exports and extracted text from all eight PDF pages.
 - [x] Verify end-to-end behavior and refresh the recorded walkthrough. Seven automated tests, Compose smoke, and an actual browser microphone session through the local recognizer passed.
+
+## Dark interface
+- [x] Refined desktop and mobile navigation, resident call, officer console, and field checks.
+- [x] Placed closure outcomes and the assignment action together. Added a dashed closure and a highlighted detour to the map.
+- [x] Recreated the PDF and editable deck with current screenshots. Reviewed all eight rendered slides and confirmed selectable PDF text.
+- [x] Verified and recorded the complete voice workflow in the dark UI. Desktop and 390 px Chromium checks, seven automated tests, and the Compose smoke check passed.

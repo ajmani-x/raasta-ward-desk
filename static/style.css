@@ -89,3 +89,84 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible { 
  .maphead,.pad { padding:15px; }
  .stack,.forms { gap:12px; }
 }
+
+/* Keep the closure result and its action together, ahead of the map. */
+.sims { border-top:1px solid var(--line); background:#fcfbff; }
+.assessment {
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  border:1px solid #ecd6c9; border-radius:12px; padding:13px; margin-top:12px; background:#fff7f1;
+}
+.assessment > .btn { flex-shrink:0; }
+.assessment .micro { color:#814126; }
+.assessment .impact { margin:4px 0 0; padding:0; border:0; background:transparent; }
+.voice-console .panel-title > i { color:var(--accent); }
+.voice-console .note { margin:0 0 13px; }
+.voice-console .textform input { font-size:14px; }
+@media(max-width:550px) {
+  .assessment { align-items:stretch; flex-direction:column; }
+  .assessment > .btn { align-self:flex-start; }
+}
+
+/* Dark surfaces with shared tokens for maps, reports, and field work. */
+:root {
+  color-scheme:dark;
+  --paper:#111214;
+  --surface:#18191d;
+  --raised:#202126;
+  --input:#121316;
+  --ink:#f1f1f3;
+  --muted:#a9aab3;
+  --line:#33343b;
+  --accent:#c9f18e;
+  --soft:#262d21;
+  --warning:#ffbd94;
+  --warning-surface:#2e211c;
+}
+#rail { background:#141518; }
+.branddot,.eyebrow,.stat-icon,.voice-console .panel-title > i { color:var(--accent); }
+.eyebrow::before,.demo em { background:var(--accent); }
+nav button.sel { background:#2b2d33; color:var(--ink); }
+nav button:not(.sel):hover { background:var(--raised); color:var(--ink); }
+.titlebar h1 { font-size:clamp(36px,4.7vw,64px); letter-spacing:-.064em; }
+.stat,.panel,dialog { background:var(--surface); box-shadow:none; }
+.btn,.chip,.iconbtn,.close { background:var(--raised); color:var(--ink); }
+.btn:hover,.chip:hover,.iconbtn:hover { background:#2b2c32; border-color:#6c6e7b; }
+.btn.primary,.btn.lime,.voice-console .btn.primary,.call .controls .btn.primary {
+  background:var(--accent); border-color:transparent; color:#161b12;
+}
+.btn.primary:hover,.btn.lime:hover,.voice-console .btn.primary:hover,.call .controls .btn.primary:hover { background:#dbfaa9; }
+.chip.current { background:var(--soft); color:var(--accent); border-color:#718859; }
+.status { background:#293228; color:#d2efbe; }
+.status.warn { background:#412c20; color:var(--warning); }
+.mapbox { background:#202128; }
+.legend { color:var(--muted); }
+.key { background:#b7ebc9; }
+.key.road { background:#a4a6ae; border:0; }
+.key.cross { width:14px; height:3px; background:repeating-linear-gradient(90deg,#f1a775 0 4px,transparent 4px 7px); }
+.key.detour { width:14px; height:3px; background:#c7ef88; }
+.mapbox [role=button]:focus rect { stroke:var(--accent); }
+.sims { background:#15161a; }
+.assessment { background:var(--warning-surface); border-color:#644735; }
+.assessment .micro,.err { color:var(--warning); }
+.impact { background:var(--warning-surface); border-color:#cc885f; }
+.callhero {
+  background:linear-gradient(115deg,#252f23,#1d221e 68%,#1a1d1c);
+  border:1px solid #394534;
+}
+.callhero .micro { color:#c3d5b8; }
+.wave { color:var(--accent); }
+.message { background:var(--raised); }
+.message.user,.field-item.active { background:var(--soft); }
+.field-item.active { border-color:#56694a; }
+.textform input,select { background:var(--input); border-color:#474953; }
+.textform input::placeholder { color:#a4a5af; }
+.textlink { color:var(--accent); }
+#notice:not(:empty) { background:#24292a; border:1px solid #596159; }
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible { outline-color:var(--accent); }
+.skip:focus { background:var(--surface); color:var(--ink); }
+dialog::backdrop { background:#000a; }
+@media(max-width:550px) {
+  .titlebar h1 { font-size:37px; }
+  .stat small { line-height:1.25; }
+  nav button,.btn { min-height:44px; }
+}
