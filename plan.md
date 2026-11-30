@@ -9,7 +9,7 @@ Team MergeConflict. Submission deadline from dashboard: 30 Nov 2026, 23:59 IST.
 | Software factory | Complete | Makefile, CI, Python live HTTP/database regression tests, Node dialogue tests, Docker Compose, disposable-room smoke test. |
 | Speech verification | Complete locally | English microphone audio processed by the CPU worker through Chrome. Hindi WAV also processed; spelling errors observed, hence read-back. Optional worker image built. Browser vendor ASR depends on device/network. |
 | Pitch | Complete | Searchable 8-page PDF, 520,589 bytes; editable PPTX included. Pilot numbers explicitly labelled. |
-| Film | Complete locally | 146.71 seconds, 1440×810, H.264 / AAC with embedded English captions. Real running browser and recognizer. |
+| Film | Complete locally | 73.35 seconds at 2× speed, 1440×810, H.264 / AAC with embedded English captions. Real running browser and recognizer. |
 | External submission | In progress | Public GitHub repository verified. YouTube upload and final entry are pending. |
 
 ## Release gate

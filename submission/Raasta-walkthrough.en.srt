@@ -1,116 +1,116 @@
 1
-00:00:00,154 --> 00:00:02,834
+00:00:00,077 --> 00:00:01,417
 Ten callers report water at the market.
 
 2
-00:00:02,834 --> 00:00:05,514
+00:00:01,417 --> 00:00:02,757
 One resident calls about School Bridge.
 
 3
-00:00:05,514 --> 00:00:09,294
+00:00:02,757 --> 00:00:04,647
 Which crossing could cut two streets off from a clinic?
 
 4
-00:00:09,294 --> 00:00:10,324
+00:00:04,647 --> 00:00:05,162
 This is Raasta.
 
 5
-00:00:10,724 --> 00:00:16,144
+00:00:05,362 --> 00:00:08,072
 This is a real browser session with a recorded voice routed through its microphone.
 
 6
-00:00:16,144 --> 00:00:19,083
+00:00:08,072 --> 00:00:09,542
 The local speech model transcribes each turn.
 
 7
-00:00:20,101 --> 00:00:23,548
+00:00:10,051 --> 00:00:11,774
 At the bridge behind the milk booth, two bikes crossed.
 
 8
-00:00:23,548 --> 00:00:24,676
+00:00:11,774 --> 00:00:12,338
 A van turned back.
 
 9
-00:00:30,507 --> 00:00:31,715
+00:00:15,254 --> 00:00:15,858
 The market bridge.
 
 10
-00:00:37,307 --> 00:00:38,538
+00:00:18,654 --> 00:00:19,269
 Ten minutes ago.
 
 11
-00:00:44,141 --> 00:00:46,207
+00:00:22,071 --> 00:00:23,104
 Actually, the school bridge.
 
 12
-00:00:51,808 --> 00:00:53,572
+00:00:25,904 --> 00:00:26,786
 Yes, confirm.
 
 13
-00:00:58,413 --> 00:01:01,308
+00:00:29,207 --> 00:00:30,654
 The officer sees one confirmed observation.
 
 14
-00:01:01,308 --> 00:01:04,674
+00:00:30,654 --> 00:00:32,337
 A van turned back, but the caller did not say why.
 
 15
-00:01:04,674 --> 00:01:09,118
+00:00:32,337 --> 00:00:34,559
 The next question is what the ward could lose if this road closed.
 
 16
-00:01:10,124 --> 00:01:12,097
+00:00:35,062 --> 00:00:36,049
 What if School Bridge closes?
 
 17
-00:01:16,915 --> 00:01:21,588
+00:00:38,458 --> 00:00:40,794
 The simulation removes that crossing and checks routes to both clinics.
 
 18
-00:01:21,588 --> 00:01:25,669
+00:00:40,794 --> 00:00:42,835
 Lotus Lane and Tank Street lose their only vehicle connection.
 
 19
-00:01:26,671 --> 00:01:28,715
+00:00:43,336 --> 00:00:44,358
 What if Market Bridge closes?
 
 20
-00:01:33,722 --> 00:01:36,104
+00:00:46,861 --> 00:00:48,052
 At Market Bridge the result changes.
 
 21
-00:01:36,104 --> 00:01:40,007
+00:00:48,052 --> 00:00:50,004
 Bazaar Lane still reaches the clinics through Station Road.
 
 22
-00:01:40,007 --> 00:01:43,381
+00:00:50,004 --> 00:00:51,691
 These scenarios leave the baseline road map intact.
 
 23
-00:01:44,387 --> 00:01:46,779
+00:00:52,194 --> 00:00:53,390
 Assign School Bridge for inspection.
 
 24
-00:01:51,790 --> 00:01:54,433
+00:00:55,895 --> 00:00:57,217
 The field team receives the assignment.
 
 25
-00:01:54,433 --> 00:01:59,313
+00:00:57,217 --> 00:00:59,657
 A worker records a finding and confirms it before the inspection closes.
 
 26
-00:02:00,302 --> 00:02:03,553
+00:01:00,151 --> 00:01:01,777
 I saw a van cross School Bridge at eleven this morning.
 
 27
-00:02:09,184 --> 00:02:10,949
+00:01:04,592 --> 00:01:05,475
 Yes, confirm.
 
 28
-00:02:15,851 --> 00:02:23,023
+00:01:07,926 --> 00:01:11,512
 After a refresh, the original observation and the completed inspection are still here for the next shift.
 
 29
-00:02:23,023 --> 00:02:26,370
+00:01:11,512 --> 00:01:13,185
 Raasta helps a quieter street get a fair hearing.
 
